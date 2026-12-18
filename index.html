@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel Contencioso RMS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&amp;family=Montserrat:wght@400;500;600;700&amp;family=Lora:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:"Open Sans",system-ui,sans-serif;color:#313130;background:#fff;font-size:14px}
+a{color:#1D4489}a:hover{color:#122C5C}
+button{font:inherit;cursor:pointer;color:inherit}
+.topo{background:#1D4489;color:#fff}
+.topo-in{max-width:1320px;margin:0 auto;padding:0 32px;display:flex;flex-wrap:wrap;align-items:stretch;gap:0 36px;min-height:64px;box-sizing:border-box}
+.nav{font-family:Montserrat,sans-serif;display:flex;align-items:center;padding:0 2px;border:0;border-bottom:3px solid transparent;border-top:3px solid transparent;background:transparent;color:#fff;font-size:13px;font-weight:500;opacity:.75;letter-spacing:.01em}
+.nav:hover{opacity:1}.nav.on{opacity:1;border-bottom-color:#fff;font-weight:600}
+.pagina{max-width:1320px;margin:0 auto;padding:28px 32px 48px;box-sizing:border-box;display:flex;flex-direction:column;gap:28px}
+h1{margin:0;font-family:Lora,Georgia,serif;font-size:27px;font-weight:600;color:#1D4489;letter-spacing:-.01em}
+h2{margin:0;font-family:Lora,Georgia,serif;font-size:17px;font-weight:600;color:#212121;display:flex;align-items:center;gap:8px}
+.faixa{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:2px solid #1D4489;border-bottom:1px solid #D9D9D9}
+.kpi{padding:14px 20px 16px;border-left:1px solid #E3E3E6;display:flex;flex-direction:column;gap:4px;min-width:0}
+.kpi:first-child{border-left:0;padding-left:0}
+.kpi span{font-size:13px;color:#5A5A5F}
+.kpi b{font-family:Lora,Georgia,serif;font-size:30px;font-weight:600;color:#1D4489;line-height:1.15;font-variant-numeric:lining-nums tabular-nums}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:28px 56px}
+.bloco{display:flex;flex-direction:column;gap:14px;min-width:0;padding-top:16px;border-top:1px solid #D9D9D9}
+.cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.nota{font-size:12px;color:#8A8C90}
+.info{position:relative;display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border:1px solid #B5B7BC;border-radius:50%;font-family:Lora,Georgia,serif;font-size:11px;font-style:italic;font-weight:600;color:#8A8C90;cursor:help;flex-shrink:0}
+.info:hover,.info:focus{border-color:#1D4489;color:#1D4489;outline:none}
+.info:hover::after,.info:focus::after{content:attr(data-dica);position:absolute;left:-8px;top:24px;z-index:30;width:300px;padding:10px 12px;background:#212121;color:#fff;font-family:"Open Sans",system-ui,sans-serif;font-size:12px;font-style:normal;font-weight:400;line-height:1.5;border-radius:3px;white-space:normal}
+.lb{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #EBEBEB;padding:7px 10px;min-height:34px;font-size:12px;line-height:1.3}
+.lb.sel{background:#00AD83;color:#062A22;font-weight:600}.lb.pos{background:#fff;color:#313130}.lb.pos:hover{background:#F1F4FA}.lb.exc{background:#EBEBEB;color:#5A5A5F}
+.bar{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 52px;gap:14px;align-items:center;width:100%;min-height:32px;padding:0 4px;border:0;border-bottom:1px solid #F1F1F4;background:transparent;text-align:left;font-size:13px;color:#313130}
+.bar:hover{background:#F7F8FB}.bar b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.trk{height:10px;background:#F1F1F4;overflow:hidden}
+.t{width:100%;border-collapse:collapse;font-size:13px}
+.t th{text-align:left;font-family:Montserrat,sans-serif;font-size:11px;font-weight:600;color:#5A5A5F;text-transform:uppercase;letter-spacing:.04em;padding:8px 12px;border-bottom:1px solid #393738}
+.t td{padding:9px 12px;border-bottom:1px solid #EBEBEB;font-variant-numeric:tabular-nums}
+.t tbody tr{cursor:pointer}.t tbody tr:hover td{background:#F7F8FB}
+.seg{font-family:Montserrat,sans-serif;min-height:32px;padding:0 12px;border:1px solid #CCCCCC;border-radius:2px;background:#fff;font-size:12px;color:#313130}.seg.on{background:#1D4489;border-color:#1D4489;color:#fff}
+.seg+.seg{margin-left:-1px}
+.gf{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;border:0;background:#fff;padding:7px 10px;min-height:36px;font-family:Montserrat,sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#5A5A5F;text-align:left}
+.gf:hover{background:#F1F4FA}.gfq{font-family:'Open Sans',sans-serif;font-size:11px;font-weight:600;text-transform:none;letter-spacing:0;color:#0B7A5E;white-space:nowrap}
+.cr{display:flex;align-items:center;gap:6px;border-bottom:1px solid #EBEBEB}.cr:last-child{border-bottom:0}
+.cx{flex:1;display:flex;align-items:center;gap:8px;min-height:34px;border:0;background:transparent;padding:0 4px;font-size:12px;color:#313130;text-align:left}
+.bx{width:15px;height:15px;flex-shrink:0;border:1.5px solid #8A8C90;border-radius:2px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;line-height:1;color:#fff;background:#fff}.bx.on{background:#1D4489;border-color:#1D4489}
+.mv{width:30px;height:30px;flex-shrink:0;border:1px solid #CCCCCC;border-radius:2px;background:#fff;font-size:13px;color:#313130}.mv.off{opacity:.3;cursor:default}
+.dt{font-family:'Open Sans',sans-serif;font-size:12px;min-height:32px;border:1px solid #CCCCCC;border-radius:2px;padding:0 6px;color:#313130;background:#fff}
+.op{font-family:Montserrat,sans-serif;min-height:30px;padding:0 10px;border:1px solid #CCCCCC;border-radius:2px;background:#fff;font-size:11px;color:#313130}.op.on{background:#1D4489;border-color:#1D4489;color:#fff}
+.t tr.grp td{background:#F4F5F8;border-bottom:1px solid #D9DCE3;padding:8px 12px;cursor:pointer;font-weight:600;color:#1D4489}
+.t tr.grp:hover td{background:#E9ECF3}
+.t tr.grp .qt{font-weight:400;color:#5A5A5F;margin-left:10px}
+.acao{font-family:Montserrat,sans-serif;display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border:1px solid #1D4489;border-radius:2px;background:#fff;color:#1D4489;font-size:12px;font-weight:600}
+.acao:hover{background:#F1F4FA}.acao.cheia{background:#1D4489;color:#fff}.acao.cheia:hover{background:#122C5C}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 4px 0 10px;border:1px solid #00AD83;border-radius:2px;background:#E6F7F2;font-size:12px;color:#062A22}
+.x{width:24px;height:24px;border:0;border-radius:2px;background:transparent;color:#062A22;font-size:15px;line-height:1}.x:hover{background:#C9EEE3}
+.leg{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#393738}
+.rodape{border-top:1px solid #D9D9D9}
+.rodape-in{max-width:1320px;margin:0 auto;padding:16px 32px;box-sizing:border-box;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-size:12px;color:#8A8C90}
+</style>
+<style>
+#status{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(247,247,247,.92);font-family:"Open Sans",system-ui,sans-serif;color:#393738}
+#status[hidden]{display:none}
+#status .caixa{max-width:520px;padding:24px 28px;background:#fff;border:1px solid #E3E3E6;border-radius:6px;box-shadow:0 12px 32px rgba(20,30,60,.12);font-size:14px;line-height:1.6}
+#status b{display:block;font-family:Lora,Georgia,serif;font-size:19px;color:#1D4489;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="status" role="status"><div class="caixa"><b>Conectando ao Qlik…</b><span id="status-msg">Abrindo o app RMS - POC.</span></div></div>
+<template id="modelo">
+<div style="min-height: 100vh; display: flex; flex-direction: column">
+<header class="topo">
+<div class="topo-in">
+<img src="img/rms-logo-branco.svg" alt="RMS Advogados · Rocha, Marinho e Sales" style="height: 36px; width: auto; align-self: center; display: block">
+<nav style="display: flex; gap: 28px" aria-label="Painéis">
+<template data-sc="for" list="{{tabs}}" as="t" hint-placeholder-count="4"><button type="button" class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button></template>
+</nav>
+<div style="margin-left: auto; align-self: center; text-align: right; font-size: 12px; line-height: 1.5; opacity: .85">Contencioso Itaú · TJCE<br>Atualizado em {{atualizado}}</div>
+</div>
+</header>
+<main class="pagina" style="flex: 1; width: 100%">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div class="cab" style="align-items: flex-end">
+<h1>{{titulo}}</h1>
+<span style="display: flex; gap: 8px">
+<template data-sc="if" value="{{botaoDetalhe}}" hint-placeholder-val="{{ true }}"><button type="button" class="acao" onClick="{{abrirDetalhe}}">Detalhes ({{detQtd}})</button></template>
+<template data-sc="if" value="{{botaoFiltros}}" hint-placeholder-val="{{ true }}"><button type="button" class="acao cheia" onClick="{{abrirFiltros}}" aria-expanded="{{filtroFlutuante}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"></path></svg>{{rotuloFiltros}}</button></template>
+</span>
+</div>
+<template data-sc="if" value="{{temSel}}" hint-placeholder-val="{{ false }}">
+<section aria-label="Seleções atuais" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
+<template data-sc="for" list="{{chips}}" as="c" hint-placeholder-count="1"><span class="chip">{{c.label}}<button type="button" class="x" aria-label="Limpar {{c.label}}" onClick="{{c.clear}}">×</button></span></template>
+<button type="button" onClick="{{limparTudo}}" style="border: 0; background: transparent; padding: 4px 6px; font-size: 12px; color: #1D4489; text-decoration: underline">limpar tudo</button>
+</section>
+</template>
+</div>
+<template data-sc="if" value="{{filtroFixo}}" hint-placeholder-val="{{ false }}">
+<section aria-label="Filtros" style="display: flex; flex-direction: column; gap: 10px">
+<div class="cab"><h2>Filtros</h2><button type="button" class="seg" onClick="{{soltarFiltros}}">Usar painel flutuante</button></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px">
+<template data-sc="for" list="{{listas}}" as="l" hint-placeholder-count="12">
+<div style="border: 1px solid #D9D9D9; overflow: hidden; display: flex; flex-direction: column; min-width: 0; align-self: start">
+<button type="button" class="gf" onClick="{{l.abrir}}" aria-expanded="{{l.aberto}}"><span>{{l.seta}}&nbsp; {{l.titulo}}</span><span class="gfq">{{l.resumo}}</span></button>
+<template data-sc="if" value="{{l.abertoLista}}" hint-placeholder-val="{{ true }}"><div style="max-height: 136px; overflow-y: auto; border-top: 1px solid #D9D9D9"><template data-sc="for" list="{{l.itens}}" as="v" hint-placeholder-count="3"><button type="button" class="{{v.cls}}" onClick="{{v.pick}}"><template data-sc="if" value="{{v.cor}}" hint-placeholder-val="{{ false }}"><span style="display: inline-block; width: 9px; height: 9px; margin-right: 7px; background: {{v.cor}}"></span></template>{{v.label}}</button></template></div></template>
+<template data-sc="if" value="{{l.abertoPeriodo}}" hint-placeholder-val="{{ false }}"><div style="padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 8px; border-top: 1px solid #EBEBEB"><div style="display: flex; gap: 8px; flex-wrap: wrap"><label style="display: flex; flex-direction: column; gap: 3px; font-size: 11px; color: #5A5A5F">De<input type="date" class="dt" value="{{l.de}}" onChange="{{l.mudaDe}}"></label><label style="display: flex; flex-direction: column; gap: 3px; font-size: 11px; color: #5A5A5F">Até<input type="date" class="dt" value="{{l.ate}}" onChange="{{l.mudaAte}}"></label></div><div style="display: flex; flex-wrap: wrap; gap: 4px"><template data-sc="for" list="{{l.opcoes}}" as="o" hint-placeholder-count="5"><button type="button" class="{{o.cls}}" onClick="{{o.pick}}">{{o.label}}</button></template></div><span style="font-size: 11px; color: #8A8C90; line-height: 1.35">Calendário do painel: cada indicador usa a sua data (distribuição, sentença, trânsito, arquivamento, alerta).</span></div></template>
+</div>
+</template>
+</div>
+</section>
+</template>
+<template data-sc="if" value="{{filtroFlutuante}}" hint-placeholder-val="{{ false }}">
+<aside aria-label="Filtros" style="position: fixed; top: 72px; right: 24px; z-index: 20; width: min(340px, calc(100vw - 32px)); max-height: calc(100vh - 96px); display: flex; flex-direction: column; background: #fff; border: 1px solid #B5B7BC; box-shadow: 0 10px 28px rgba(20, 30, 60, .16); overflow: hidden">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 10px 10px 14px; border-bottom: 2px solid #1D4489">
+<b style="font-family: Lora, Georgia, serif; font-size: 16px; font-weight: 600; color: #1D4489">Filtros</b>
+<span style="display: flex; gap: 4px"><button type="button" class="seg" onClick="{{limparTudo}}">Limpar</button><button type="button" class="seg" onClick="{{fixarFiltros}}">Fixar na página</button><button type="button" class="x" aria-label="Fechar filtros" onClick="{{fecharFiltros}}" style="width: 32px; height: 32px; color: #393738">×</button></span>
+</div>
+<div style="overflow-y: auto; padding: 4px 0">
+<template data-sc="for" list="{{listas}}" as="l" hint-placeholder-count="12">
+<div style="border-bottom: 1px solid #EBEBEB; padding: 2px 4px">
+<button type="button" class="gf" onClick="{{l.abrir}}" aria-expanded="{{l.aberto}}"><span>{{l.seta}}&nbsp; {{l.titulo}}</span><span class="gfq">{{l.resumo}}</span></button>
+<template data-sc="if" value="{{l.abertoLista}}" hint-placeholder-val="{{ true }}"><div style="max-height: 170px; overflow-y: auto; border: 1px solid #E3E3E6; margin: 0 10px 8px"><template data-sc="for" list="{{l.itens}}" as="v" hint-placeholder-count="3"><button type="button" class="{{v.cls}}" onClick="{{v.pick}}"><template data-sc="if" value="{{v.cor}}" hint-placeholder-val="{{ false }}"><span style="display: inline-block; width: 9px; height: 9px; margin-right: 7px; background: {{v.cor}}"></span></template>{{v.label}}</button></template></div></template>
+<template data-sc="if" value="{{l.abertoPeriodo}}" hint-placeholder-val="{{ false }}"><div style="padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 8px; border-top: 1px solid #EBEBEB"><div style="display: flex; gap: 8px; flex-wrap: wrap"><label style="display: flex; flex-direction: column; gap: 3px; font-size: 11px; color: #5A5A5F">De<input type="date" class="dt" value="{{l.de}}" onChange="{{l.mudaDe}}"></label><label style="display: flex; flex-direction: column; gap: 3px; font-size: 11px; color: #5A5A5F">Até<input type="date" class="dt" value="{{l.ate}}" onChange="{{l.mudaAte}}"></label></div><div style="display: flex; flex-wrap: wrap; gap: 4px"><template data-sc="for" list="{{l.opcoes}}" as="o" hint-placeholder-count="5"><button type="button" class="{{o.cls}}" onClick="{{o.pick}}">{{o.label}}</button></template></div><span style="font-size: 11px; color: #8A8C90; line-height: 1.35">Calendário do painel: cada indicador usa a sua data (distribuição, sentença, trânsito, arquivamento, alerta).</span></div></template>
+</div>
+</template>
+</div>
+</aside>
+</template>
+<template data-sc="if" value="{{abaGeral}}" hint-placeholder-val="{{ true }}">
+<section class="faixa" aria-label="Indicadores">
+<template data-sc="for" list="{{kpisGeral}}" as="k" hint-placeholder-count="5"><div class="kpi" title="{{k.s}}"><span>{{k.l}}</span><b>{{k.v}}</b></div></template>
+</section>
+<section class="grade">
+<div class="bloco">
+<h2>Processos por fase atual</h2>
+<div role="img" aria-label="{{fasesResumo}}" style="display: flex; gap: 2px; height: 14px; margin: 2px 0 4px"><template data-sc="for" list="{{fases}}" as="b" hint-placeholder-count="5"><button type="button" onClick="{{b.pick}}" title="{{b.label}}: {{b.n}} ({{b.pct}})" aria-hidden="true" tabindex="-1" style="flex: {{b.n}} 1 0; min-width: 4px; padding: 0; border: 0; background: {{b.cor}}; cursor: pointer"></button></template></div>
+<div aria-hidden="true" style="display: flex; gap: 2px; margin-bottom: 10px; font-size: 11px; color: #5A5A5F"><template data-sc="for" list="{{fases}}" as="b" hint-placeholder-count="5"><span style="flex: {{b.n}} 1 0; min-width: 4px; overflow: hidden; white-space: nowrap">{{b.pctCurto}}</span></template></div>
+<div><template data-sc="for" list="{{fases}}" as="b" hint-placeholder-count="5"><button type="button" class="bar" onClick="{{b.pick}}"><span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; flex-shrink: 0; background: {{b.cor}}"></span>{{b.label}}</span><span class="trk"><span style="display: block; height: 100%; width: {{b.w}}; background: {{b.cor}}"></span></span><b>{{b.n}}</b></button></template></div>
+<p style="margin: 6px 0 0; font-size: 11px; color: #8A8C90">Na ordem do fluxo: {{fasesOrdem}}</p>
+</div>
+<div class="bloco">
+<h2>Processos distribuídos por ano</h2>
+<div style="display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); height: 196px; margin-top: 4px"><template data-sc="for" list="{{anos}}" as="a" hint-placeholder-count="6"><button type="button" onClick="{{a.pick}}" title="{{a.label}}: {{a.n}} processos" aria-label="Ano {{a.label}}: {{a.n}} processos" style="display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-width: 0; height: 100%; border: 0; background: transparent; padding: 0; cursor: pointer"><span style="font-size: 12px; font-weight: 600; color: #313130; margin-bottom: 4px">{{a.n}}</span><span style="display: block; width: 62%; max-width: 48px; min-height: 2px; height: {{a.h}}; background: {{marca}}"></span><span style="align-self: stretch; border-top: 1px solid #393738; padding-top: 6px; height: 24px; font-size: 12px; color: #5A5A5F; text-align: center; white-space: nowrap; overflow: hidden">{{a.label}}</span></button></template></div>
+<template data-sc="if" value="{{anoSemData}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{anoSemData.pick}}" style="margin-top: 10px; border: 0; background: transparent; padding: 0; font-size: 12px; color: #5A5A5F; text-align: left; cursor: pointer; text-decoration: underline dotted">{{anoSemData.n}} processos sem data de distribuição na base (não entram no gráfico)</button></template>
+</div>
+</section>
+<section class="bloco">
+<div class="cab"><h2>Etapas processuais<span class="info" tabindex="0" data-dica="Cada linha conta os processos que já passaram pela etapa, com o percentual sobre o total. À direita, o tempo mediano desde a distribuição e a proporção que avançou desde a etapa anterior.">i</span></h2><span class="nota">tempo mediano desde a distribuição</span></div>
+<div style="display: flex; flex-direction: column"><template data-sc="for" list="{{funil}}" as="e" hint-placeholder-count="5"><div style="display: grid; grid-template-columns: 150px minmax(0, 1fr) 150px; gap: 16px; align-items: center; min-height: 40px; border-bottom: 1px solid #F1F1F4; font-size: 13px">
+<span style="color: #313130">{{e.label}}</span>
+<span style="height: 22px; background: #F1F1F4"><span style="display: flex; align-items: center; height: 100%; width: {{e.w}}; min-width: 70px; padding-left: 8px; box-sizing: border-box; background: {{e.cor}}; color: {{e.txt}}; font-size: 12px; font-weight: 600; white-space: nowrap">{{e.n}} · {{e.pct}}</span></span>
+<span style="display: flex; flex-direction: column; text-align: right"><b style="color: #1D4489; font-weight: 600">{{e.med}}</b><span style="font-size: 11px; color: #8A8C90">{{e.conv}}</span></span>
+</div></template></div>
+</section>
+</template>
+<template data-sc="if" value="{{abaResultado}}" hint-placeholder-val="{{ false }}">
+<section class="faixa" aria-label="Indicadores">
+<template data-sc="for" list="{{kpisRes}}" as="k" hint-placeholder-count="4"><div class="kpi" title="{{k.s}}"><span>{{k.l}}</span><b>{{k.v}}</b></div></template>
+</section>
+<section class="grade">
+<div class="bloco">
+<h2>Resultado final para o réu</h2>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px 40px">
+<div role="img" aria-label="Resultado final favorável: {{medidor.pct}} dos transitados" style="flex-shrink: 0; width: 220px; display: flex; flex-direction: column; align-items: center">
+<svg viewBox="0 0 200 112" width="220" height="123" aria-hidden="true"><path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="#E3E3E6" stroke-width="18"></path><path d="{{medidor.d}}" fill="none" stroke="#1F7A4D" stroke-width="18"></path><text x="100" y="88" text-anchor="middle" font-family="Lora, Georgia, serif" font-size="30" font-weight="600" fill="#17603C">{{medidor.pct}}</text><text x="100" y="106" text-anchor="middle" font-family="Open Sans, sans-serif" font-size="11" fill="#8A8C90">favorável</text></svg>
+<div style="display: flex; justify-content: space-between; width: 196px; font-size: 11px; color: #8A8C90"><span>0%</span><span>{{medidor.base}}</span><span>100%</span></div>
+</div>
+<div style="flex: 1; min-width: 220px"><template data-sc="for" list="{{legenda}}" as="g" hint-placeholder-count="3"><button type="button" class="bar" onClick="{{g.pick}}" style="grid-template-columns: 12px minmax(0, 1fr) 40px 60px"><span style="width: 10px; height: 10px; background: {{g.cor}}"></span><span>{{g.label}}</span><b>{{g.n}}</b><span style="text-align: right; color: #5A5A5F; font-variant-numeric: tabular-nums">{{g.pctTxt}}</span></button></template></div>
+</div>
+</div>
+<div class="bloco">
+<div class="cab">
+<h2>Êxito em 1º grau por {{dimResLabel}}<span class="info" tabindex="0" data-dica="Percentual de êxito sobre os processos já sentenciados em cada grupo.">i</span></h2>
+<div style="display: flex"><template data-sc="for" list="{{dimResOpts}}" as="o" hint-placeholder-count="3"><button type="button" class="{{o.cls}}" onClick="{{o.pick}}">{{o.label}}</button></template></div>
+</div>
+<div><template data-sc="for" list="{{exitoPor}}" as="b" hint-placeholder-count="4"><button type="button" class="bar" onClick="{{b.pick}}"><span>{{b.label}}</span><span class="trk"><span style="display: block; height: 100%; width: {{b.w}}; background: {{marca}}"></span></span><b>{{b.txt}}</b></button></template></div>
+</div>
+</section>
+<section class="grade">
+<div class="bloco">
+<h2>Êxito em 1º grau e margem de incerteza<span class="info" tabindex="0" data-dica="O ponto é a taxa de êxito observada. A faixa clara mostra onde a taxa real provavelmente está (intervalo de confiança de 95%, método de Wilson): quanto menos sentenças no grupo, mais larga a faixa. Agrupado por {{dimResLabel}}.">i</span></h2>
+<div style="display: flex; flex-direction: column"><template data-sc="for" list="{{icLinhas}}" as="c" hint-placeholder-count="3"><button type="button" onClick="{{c.pick}}" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) 80px; gap: 14px; align-items: center; width: 100%; min-height: 42px; padding: 2px 4px; border: 0; border-bottom: 1px solid #F1F1F4; background: {{c.bg}}; text-align: left; font-size: 13px">
+<span style="display: flex; flex-direction: column; min-width: 0"><span style="color: #313130">{{c.label}}</span><span style="font-size: 11px; color: #8A8C90">{{c.base}}</span></span>
+<span style="position: relative; height: 20px; background: linear-gradient(#E3E3E6, #E3E3E6) center / 100% 1px no-repeat"><span style="position: absolute; top: 7px; height: 6px; left: {{c.lo}}; width: {{c.larg}}; background: {{c.cor}}; opacity: .3"></span><span style="position: absolute; top: 4px; left: {{c.p}}; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: {{c.cor}}; border: 2px solid #fff"></span></span>
+<span style="display: flex; flex-direction: column; align-items: flex-end"><b style="font-size: 15px; font-weight: 600; color: {{c.cor}}">{{c.pTxt}}</b><span style="font-size: 11px; color: #8A8C90">{{c.faixa}}</span></span>
+</button></template></div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) 80px; gap: 14px; font-size: 11px; color: #8A8C90"><span></span><span style="display: flex; justify-content: space-between"><span>0%</span><span>50%</span><span>100%</span></span><span></span></div>
+</div>
+<div class="bloco">
+<div class="cab"><h2>Movimentações e idade do processo<span class="info" tabindex="0" data-dica="Cada ponto é um processo: dias em andamento (horizontal) e total de movimentações (vertical), com a cor da fase atual. A linha tracejada é a tendência; pontos bem acima dela têm volume atípico de atos. Correlação {{disp.r}} ({{disp.forca}}).">i</span></h2><span style="font-size: 13px; color: #393738"><b style="color: #1D4489">{{disp.ritmo}}</b> movimentações por mês</span></div>
+<div style="display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 6px">
+<div style="display: flex; flex-direction: column; justify-content: space-between; font-size: 11px; color: #8A8C90; text-align: right; height: 200px"><span>{{disp.yMax}}</span><span>{{disp.yMeio}}</span><span>0</span></div>
+<div style="position: relative; height: 200px; border-left: 1px solid #393738; border-bottom: 1px solid #393738">
+<svg viewBox="0 0 300 200" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true"><line x1="0" y1="100" x2="300" y2="100" stroke="#F1F1F4" vector-effect="non-scaling-stroke"></line><line x1="{{disp.x1}}" y1="{{disp.y1}}" x2="{{disp.x2}}" y2="{{disp.y2}}" stroke="#8A8C90" stroke-width="1.5" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"></line></svg>
+<template data-sc="for" list="{{disp.pontos}}" as="d" hint-placeholder-count="6"><button type="button" onClick="{{d.pick}}" title="{{d.dica}}" aria-label="{{d.dica}}" style="position: absolute; left: {{d.x}}; top: {{d.y}}; width: 14px; height: 14px; margin: -7px 0 0 -7px; padding: 0; border-radius: {{d.raio}}; clip-path: {{d.clip}}; border: {{d.borda}}; background: {{d.cor}}"></button></template>
+</div></div>
+<div style="display: flex; justify-content: space-between; font-size: 11px; color: #8A8C90; padding-left: 34px"><span>0</span><span>{{disp.xMeio}}</span><span>{{disp.xMax}} dias</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 14px"><template data-sc="for" list="{{disp.legenda}}" as="g" hint-placeholder-count="4"><button type="button" class="leg" onClick="{{g.pick}}" style="border: 0; background: transparent; padding: 2px 0"><span style="width: 11px; height: 11px; border-radius: {{g.raio}}; clip-path: {{g.clip}}; background: {{g.cor}}"></span>{{g.label}}</button></template></div>
+</div>
+</section>
+<section class="bloco">
+<h2>Resultado por segmento</h2>
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 900px">
+<thead><tr><th scope="col" style="width: 17%">VC / JEC</th><th scope="col" style="width: 13%">Comarca</th><th scope="col" style="width: 15%">Tipo de ação</th><th scope="col" style="width: 10%; text-align: right">Processos</th><th scope="col" style="width: 11%; text-align: right">Sentenciados</th><th scope="col" style="width: 11%; text-align: right">Êxito 1º grau</th><th scope="col" style="width: 11%; text-align: right">Manut. 2º grau</th><th scope="col" style="width: 12%; text-align: right">Favorável</th></tr></thead>
+<tbody><template data-sc="for" list="{{segmentos}}" as="s" hint-placeholder-count="5"><tr onClick="{{s.pick}}"><td>{{s.vcjec}}</td><td>{{s.comarca}}</td><td>{{s.acao}}</td><td style="text-align: right">{{s.n}}</td><td style="text-align: right">{{s.sent}}</td><td style="text-align: right">{{s.exito}}</td><td style="text-align: right">—</td><td style="text-align: right">{{s.fav}}</td></tr></template></tbody>
+</table>
+</div>
+</section>
+</template>
+<template data-sc="if" value="{{abaTempo}}" hint-placeholder-val="{{ false }}">
+<section class="faixa" aria-label="Indicadores">
+<template data-sc="for" list="{{kpisTempo}}" as="k" hint-placeholder-count="6"><div class="kpi" title="{{k.s}}"><span>{{k.l}}</span><b>{{k.v}}</b></div></template>
+</section>
+<section class="bloco">
+<div class="cab">
+<h2>Dias médios por fase e {{dimTempoLabel}}</h2>
+<div style="display: flex"><template data-sc="for" list="{{dimTempoOpts}}" as="o" hint-placeholder-count="3"><button type="button" class="{{o.cls}}" onClick="{{o.pick}}">{{o.label}}</button></template></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 18px">
+<span class="leg"><span style="width: 10px; height: 10px; background: #00909A"></span>Até citação</span>
+<span class="leg"><span style="width: 10px; height: 10px; background: #2A55A3"></span>Até sentença</span>
+<span class="leg"><span style="width: 10px; height: 10px; background: #5A5A5F"></span>Até trânsito</span>
+<span class="leg"><span style="width: 10px; height: 10px; background: #7B58A8"></span>Até arquivamento</span>
+</div>
+<div style="display: flex; flex-direction: column">
+<template data-sc="for" list="{{tempoGrupos}}" as="g" hint-placeholder-count="4">
+<button type="button" onClick="{{g.pick}}" style="display: grid; grid-template-columns: minmax(110px, 220px) minmax(0, 1fr); gap: 14px; align-items: center; padding: 10px 4px; border: 0; border-bottom: 1px solid #F1F1F4; background: transparent; text-align: left">
+<span style="font-size: 13px">{{g.label}}</span>
+<span style="display: flex; flex-direction: column; gap: 3px"><template data-sc="for" list="{{g.barras}}" as="r" hint-placeholder-count="4"><span style="display: flex; align-items: center; gap: 8px"><span style="display: block; height: 9px; width: calc({{r.w}} * .9); min-width: 2px; background: {{r.cor}}"></span><span style="font-size: 12px; color: #5A5A5F; white-space: nowrap">{{r.txt}}</span></span></template></span>
+</button>
+</template>
+</div>
+</section>
+<section class="grade">
+<div class="bloco">
+<div class="cab"><h2>Tempo até a sentença<span class="info" tabindex="0" data-dica="Percentual de processos ainda sem sentença ao longo do tempo (curva de Kaplan-Meier), contando também os que ainda não foram sentenciados. A mediana é o ponto em que metade já foi sentenciada. {{km.base}}">i</span></h2><span style="font-size: 13px; color: #393738">mediana <b style="color: #1D4489">{{km.mediana}}</b></span></div>
+<div style="display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 6px">
+<div style="display: flex; flex-direction: column; justify-content: space-between; font-size: 11px; color: #8A8C90; text-align: right; height: 200px"><span>100%</span><span>50%</span><span>0%</span></div>
+<div style="position: relative; height: 200px; border-left: 1px solid #393738; border-bottom: 1px solid #393738">
+<svg viewBox="0 0 300 200" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true"><line x1="0" y1="100" x2="300" y2="100" stroke="#F1F1F4" vector-effect="non-scaling-stroke"></line><path d="{{km.guia}}" fill="none" stroke="#8A8C90" stroke-width="1" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"></path><path d="{{km.d}}" fill="none" stroke="#1D4489" stroke-width="2" vector-effect="non-scaling-stroke"></path></svg>
+<template data-sc="for" list="{{km.censuras}}" as="c" hint-placeholder-count="2"><span title="{{c.dica}}" style="position: absolute; left: {{c.x}}; top: {{c.y}}; width: 2px; height: 10px; margin: -5px 0 0 -1px; background: #1D4489"></span></template>
+</div></div>
+<div style="display: flex; justify-content: space-between; font-size: 11px; color: #8A8C90; padding-left: 42px"><span>0</span><span>{{km.xMeio}}</span><span>{{km.xMax}} dias</span></div>
+<div style="display: flex; gap: 16px; flex-wrap: wrap"><span class="leg"><span style="width: 16px; height: 2px; background: #1D4489"></span>ainda sem sentença</span><span class="leg"><span style="width: 2px; height: 10px; background: #1D4489"></span>processo em aberto</span></div>
+</div>
+<div class="bloco">
+<h2>Dias em andamento por {{dimTempoLabel}}<span class="info" tabindex="0" data-dica="A caixa cobre os 50% centrais dos processos (do 1º ao 3º quartil); o traço grosso é a mediana. Círculos vazados são processos fora do padrão do grupo.">i</span></h2>
+<div style="display: flex; flex-direction: column"><template data-sc="for" list="{{boxes}}" as="b" hint-placeholder-count="3"><div style="display: grid; grid-template-columns: minmax(0, 150px) minmax(0, 1fr) 64px; gap: 12px; align-items: center; min-height: 44px; border-bottom: 1px solid #F1F1F4">
+<button type="button" onClick="{{b.pick}}" style="border: 0; background: transparent; padding: 0; text-align: left; font-size: 13px; color: #313130; display: flex; flex-direction: column"><span>{{b.label}}</span><span style="font-size: 11px; color: #8A8C90">{{b.base}}</span></button>
+<span style="position: relative; height: 34px"><span style="position: absolute; top: 16px; height: 1px; left: {{b.wLo}}; width: {{b.wLarg}}; background: #8A8C90"></span><span style="position: absolute; top: 7px; height: 20px; left: {{b.q1}}; width: {{b.iqr}}; min-width: 2px; background: #E4EAF5; border: 1px solid #1D4489"></span><span style="position: absolute; top: 4px; height: 26px; width: 3px; margin-left: -1px; left: {{b.med}}; background: #1D4489"></span><template data-sc="for" list="{{b.pontos}}" as="d" hint-placeholder-count="3"><button type="button" onClick="{{d.pick}}" title="{{d.dica}}" aria-label="{{d.dica}}" style="position: absolute; top: 17px; left: {{d.x}}; width: {{d.tam}}; height: {{d.tam}}; transform: translate(-50%, -50%); padding: 0; border-radius: 50%; border: {{d.borda}}; background: {{d.cor}}"></button></template></span>
+<span style="text-align: right; font-size: 13px; color: #1D4489; font-weight: 600; font-variant-numeric: tabular-nums">{{b.medTxt}} d</span>
+</div></template></div>
+<div style="display: flex; justify-content: space-between; font-size: 11px; color: #8A8C90; padding: 0 76px 0 162px"><span>0</span><span>{{boxXMeio}}</span><span>{{boxXMax}} dias</span></div>
+</div>
+</section>
+</template>
+<template data-sc="if" value="{{abaAlertas}}" hint-placeholder-val="{{ false }}">
+<section class="faixa" aria-label="Indicadores">
+<template data-sc="for" list="{{kpisAlertas}}" as="k" hint-placeholder-count="4"><div class="kpi" title="{{k.s}}"><span>{{k.l}}</span><b>{{k.v}}</b></div></template>
+</section>
+<section class="grade">
+<div class="bloco">
+<div class="cab"><h2>Alertas por tipo</h2><span class="nota">{{totalAlertas}} alertas em {{procsAlertas}} processos</span></div>
+<div role="img" aria-label="Composição dos alertas por tipo" style="display: flex; gap: 2px; height: 10px; background: #F1F1F4"><template data-sc="for" list="{{alertasTipo}}" as="b" hint-placeholder-count="4"><span style="display: block; width: {{b.pct}}; background: {{b.cor}}"></span></template></div>
+<div style="display: flex; flex-direction: column"><template data-sc="for" list="{{alertasTipo}}" as="b" hint-placeholder-count="4"><button type="button" onClick="{{b.pick}}" style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; padding: 10px 12px; border: 0; border-left: 3px solid {{b.cor}}; border-bottom: 1px solid #F1F1F4; background: {{b.fundo}}; text-align: left">
+<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 14px; color: #212121">{{b.label}}</span><span style="font-size: 12px; color: #8A8C90">{{b.detalhe}}</span></span>
+<span style="display: flex; align-items: baseline; gap: 8px"><b style="font-family: Lora, Georgia, serif; font-size: 22px; font-weight: 600; color: {{b.escuro}}">{{b.n}}</b><span style="font-size: 12px; color: #8A8C90; min-width: 36px; text-align: right">{{b.pctTxt}}</span></span>
+</button></template></div>
+</div>
+<div class="bloco">
+<h2>Movimentações por categoria</h2>
+<div><template data-sc="for" list="{{categorias}}" as="b" hint-placeholder-count="10"><button type="button" class="bar" onClick="{{b.pick}}" style="min-height: 28px"><span>{{b.label}}</span><span class="trk"><span style="display: block; height: 100%; width: {{b.w}}; background: {{marca}}"></span></span><b>{{b.n}}</b></button></template></div>
+</div>
+</section>
+<section class="bloco">
+<div class="cab"><h2>Lista de alertas</h2><span style="display: flex; align-items: center; gap: 10px"><span class="nota">Agrupar por</span><span style="display: inline-flex"><template data-sc="for" list="{{agrupOpts}}" as="o" hint-placeholder-count="4"><button type="button" class="{{o.cls}}" onClick="{{o.pick}}">{{o.label}}</button></template></span></span></div>
+<div style="overflow-x: auto">
+<table class="t" style="min-width: 960px">
+<thead><tr><th scope="col" style="width: 11%">Data</th><th scope="col" style="width: 20%">Tipo</th><th scope="col" style="width: 21%">CNJ</th><th scope="col" style="width: 28%">Unidade judiciária</th><th scope="col" style="width: 20%">Movimentação</th></tr></thead>
+<tbody><template data-sc="for" list="{{linhasAlerta}}" as="a" hint-placeholder-count="7"><template data-sc="if" value="{{a.cab}}" hint-placeholder-val="{{ false }}"><tr class="grp" onClick="{{a.pick}}"><td colspan="5">{{a.seta}} {{a.titulo}}<span class="qt">{{a.qt}}</span></td></tr></template><template data-sc="if" value="{{a.item}}" hint-placeholder-val="{{ true }}"><tr onClick="{{a.pick}}"><td>{{a.data}}</td><td><span style="display: inline-flex; align-items: center; gap: 7px"><span style="width: 8px; height: 8px; background: {{a.fg}}"></span>{{a.tipo}}</span></td><td>{{a.cnj}}</td><td>{{a.unidade}}</td><td>{{a.mov}}</td></tr></template></template></tbody>
+</table>
+</div>
+</section>
+</template>
+<template data-sc="if" value="{{mostrarDetalhe}}" hint-placeholder-val="{{ false }}">
+<section aria-label="Detalhes" style="position: fixed; top: 0; right: 0; z-index: 15; width: {{detLargura}}; max-width: 100vw; height: {{detAltura}}; background: #fff; border-left: 1px solid #B5B7BC; box-shadow: -10px 0 28px rgba(20, 30, 60, .14); display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; border-bottom: 2px solid #1D4489">
+<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><b style="font-family: Lora, Georgia, serif; font-size: 17px; font-weight: 600; color: #1D4489">{{detTitulo}}</b><span style="font-size: 12px; color: #8A8C90">{{detSub}}</span></span>
+<span style="display: flex; flex-wrap: wrap; gap: 6px"><button type="button" class="acao" onClick="{{abrirColunas}}" aria-expanded="{{colPainel}}" style="min-height: 32px">{{rotuloColunas}}</button><button type="button" class="acao cheia" onClick="{{exportar}}" style="min-height: 32px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"></path></svg>Exportar Excel</button><button type="button" class="acao" onClick="{{copiar}}" style="min-height: 32px">{{rotuloCopiar}}</button><button type="button" class="acao" onClick="{{minimizarDetalhe}}" style="min-height: 32px">{{rotuloMin}}</button><button type="button" class="x" aria-label="Fechar detalhes" onClick="{{fecharDetalhe}}" style="width: 32px; height: 32px; color: #393738">×</button></span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 16px; border-bottom: 1px solid #E3E3E6"><span style="font-size: 12px; color: #5A5A5F">Ver por</span><span style="display: flex; flex-wrap: wrap; gap: 4px"><template data-sc="for" list="{{niveisDet}}" as="n" hint-placeholder-count="3"><button type="button" class="{{n.cls}}" onClick="{{n.pick}}">{{n.label}}</button></template></span><span style="font-size: 12px; color: #8A8C90">{{avisoNivel}}</span></div>
+<template data-sc="if" value="{{colPainel}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 10px 16px; background: #F7F8FA; border-bottom: 1px solid #D9D9D9; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="font-size: 12px; color: #5A5A5F">{{colResumo}} · marque para mostrar na tabela; use as setas (ou arraste o título na tabela) para mudar a ordem</span><span style="display: flex; gap: 4px"><button type="button" class="seg" onClick="{{restaurarColunas}}">Restaurar padrão</button><button type="button" class="seg" onClick="{{abrirColunas}}">Concluir</button></span></div>
+<div style="max-height: 340px; overflow-y: auto; background: #fff; border: 1px solid #E3E3E6; padding: 0 8px"><template data-sc="for" list="{{colLista}}" as="c" hint-placeholder-count="8"><div class="cr"><button type="button" class="cx" onClick="{{c.alternar}}" aria-pressed="{{c.on}}"><span class="{{c.bx}}">{{c.marca}}</span>{{c.label}}</button><button type="button" class="{{c.clsSobe}}" aria-label="Mover {{c.label}} para cima" onClick="{{c.sobe}}">↑</button><button type="button" class="{{c.clsDesce}}" aria-label="Mover {{c.label}} para baixo" onClick="{{c.desce}}">↓</button></div></template></div>
+</div>
+</template>
+<template data-sc="if" value="{{detAberto}}" hint-placeholder-val="{{ true }}">
+<div style="overflow: auto; flex: 1">
+<table class="t" style="min-width: 760px">
+<thead><tr><template data-sc="for" list="{{detCols}}" as="c" hint-placeholder-count="6"><th scope="col" data-col="{{c.i}}" title="Clique para ordenar · arraste para mudar a posição" onPointerDown="{{c.pegar}}" style="position: sticky; top: 0; z-index: 1; padding: 0; background: #fff; text-align: {{c.al}}; cursor: grab; user-select: none; touch-action: none"><button type="button" onClick="{{c.pick}}" style="width: 100%; min-height: 36px; padding: 0 12px; border: 0; background: transparent; font: inherit; text-transform: inherit; letter-spacing: inherit; color: inherit; text-align: {{c.al}}; cursor: inherit">{{c.label}}{{c.seta}}</button></th></template></tr></thead>
+<tbody><template data-sc="for" list="{{detLinhas}}" as="r" hint-placeholder-count="6"><tr onClick="{{r.pick}}" style="background: {{r.bg}}"><template data-sc="for" list="{{r.cel}}" as="v" hint-placeholder-count="6"><td style="text-align: {{v.al}}; white-space: {{v.ws}}"><template data-sc="if" value="{{v.cor}}" hint-placeholder-val="{{ false }}"><span style="display: inline-block; width: 9px; height: 9px; margin-right: 7px; background: {{v.cor}}"></span></template>{{v.t}}</td></template></tr></template></tbody>
+</table>
+</div>
+</template>
+</section>
+</template>
+</main>
+<footer class="rodape" style="background: #122C5C; border: 0; color: #fff">
+<div class="rodape-in" style="color: rgba(255,255,255,.75)">
+<span>Fonte: Maxima · TJCE</span>
+<span style="display: inline-flex; align-items: center; gap: 10px">Desenvolvido por <img src="img/lawvision-branca.png" alt="LawVision" style="height: 15px; width: auto; display: block"></span>
+</div>
+</footer>
+</div>
+</template>
+<script type="importmap">{"imports": {"./app.js": "./app.js?v=20261218120655", "./painel.js": "./painel.js?v=20261218120655", "./qlik.js": "./qlik.js?v=20261218120655", "./dc-runtime.js": "./dc-runtime.js?v=20261218120655", "./config.js": "./config.js?v=20261218120655"}}</script>
+<script type="module" src="./app.js?v=20261218120655"></script>
+</body>
+</html>
