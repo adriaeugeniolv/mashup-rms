@@ -161,7 +161,35 @@ js = trocar(js, "var c = COR_ALERTA[b.label], doTipo", "var c = corAlerta(b.labe
 js = trocar(js, "b.icone = ICONE_ALERTA[b.label];", "b.icone = iconeAlerta(b.label);")
 js = trocar(js, "var c = COR_ALERTA[a.tipo]; return", "var c = corAlerta(a.tipo); return")
 
+# Contagens: sempre a quantidade do KPI do Qlik (a mesma variável dos cartões).
+# A contagem local das linhas só entra quando o nível não tem KPI (decisões, etapas).
+js = trocar(js, "detQtd: brutas.length.toLocaleString('pt-BR')",
+            "detQtd: qtdNivel(K, nivel, brutas.length).toLocaleString('pt-BR')")
+js = trocar(js, "      avisoNivel: infoNivel.erro ? ",
+            "      avisoNivel: difNivel(K, nivel, brutas.length, infoNivel) || (infoNivel.erro ? ")
+js = trocar(js, "' · use os filtros para ver o restante' : '')),", "' · use os filtros para ver o restante' : ''))),")
+js = trocar(js, "      totalAlertas: FA.length,", "      totalAlertas: qtdNivel(K, 'alertas', FA.length),")
+js = trocar(js, "(b.n / FA.length * 100)", "(b.n / (qtdNivel(K, 'alertas', FA.length) || 1) * 100)", 2)
+
 auxiliares = r'''
+function kpiNum(t) {
+  if (t == null || t === '—' || t === '') return null;
+  var n = Number(String(t).replace(/\./g, '').replace(',', '.'));
+  return isNaN(n) ? null : n;
+}
+// quantidade do nível pelo KPI do Qlik; sem KPI, a contagem local
+function qtdNivel(K, nivel, local) {
+  var v = { processos: K.qtdProcessos, alertas: K.qtdAlertas, movs: K.qtdMovimentacoes }[nivel];
+  var n = kpiNum(v);
+  return n == null ? local : n;
+}
+// avisa quando a tabela lista uma quantidade diferente do indicador
+function difNivel(K, nivel, linhas, info) {
+  if (info.erro || info.carregando || (nivel !== 'processos' && nivel !== 'alertas')) return '';
+  var q = qtdNivel(K, nivel, linhas);
+  if (q === linhas) return '';
+  return 'O indicador do Qlik conta ' + q.toLocaleString('pt-BR') + ' ' + NOME_NIVEL[nivel][2] + '; a tabela lista ' + linhas.toLocaleString('pt-BR') + ' (registros sem processo identificado ficam de fora).';
+}
 function tipoAlerta(t) {
   if (COR_ALERTA[t]) return t;
   if (/desfavor/i.test(t)) return null;

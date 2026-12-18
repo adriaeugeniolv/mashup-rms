@@ -36,6 +36,24 @@ const NOME_NIVEL = { processos: ['Processos', 'processo', 'processos'], alertas:
 const MARCOS_DECISAO = ['Sentença', 'Acórdão', 'Trânsito', 'Extinção da execução'];
 function ehDecisao(m) { return MARCOS_DECISAO.indexOf(m.marco) >= 0 || (!!m.res && m.res !== 'Não Preenchido'); }
 
+function kpiNum(t) {
+  if (t == null || t === '—' || t === '') return null;
+  var n = Number(String(t).replace(/\./g, '').replace(',', '.'));
+  return isNaN(n) ? null : n;
+}
+// quantidade do nível pelo KPI do Qlik; sem KPI, a contagem local
+function qtdNivel(K, nivel, local) {
+  var v = { processos: K.qtdProcessos, alertas: K.qtdAlertas, movs: K.qtdMovimentacoes }[nivel];
+  var n = kpiNum(v);
+  return n == null ? local : n;
+}
+// avisa quando a tabela lista uma quantidade diferente do indicador
+function difNivel(K, nivel, linhas, info) {
+  if (info.erro || info.carregando || (nivel !== 'processos' && nivel !== 'alertas')) return '';
+  var q = qtdNivel(K, nivel, linhas);
+  if (q === linhas) return '';
+  return 'O indicador do Qlik conta ' + q.toLocaleString('pt-BR') + ' ' + NOME_NIVEL[nivel][2] + '; a tabela lista ' + linhas.toLocaleString('pt-BR') + ' (registros sem processo identificado ficam de fora).';
+}
 function tipoAlerta(t) {
   if (COR_ALERTA[t]) return t;
   if (/desfavor/i.test(t)) return null;
@@ -407,7 +425,7 @@ export class Component extends DCLogic {
     return {
       marca: this.props.marca ?? '#1D4489',
       funil: est.funil, icLinhas: est.ic, disp: est.disp, km: est.km, boxes: est.boxes, boxXMax: est.boxXMax, boxXMeio: est.boxXMeio,
-      botaoDetalhe: s.detFechado, detQtd: brutas.length.toLocaleString('pt-BR'),
+      botaoDetalhe: s.detFechado, detQtd: qtdNivel(K, nivel, brutas.length).toLocaleString('pt-BR'),
       abrirDetalhe: function () { self.setState({ detFechado: false, detMin: false }); },
       mostrarDetalhe: !s.detFechado,
       detAberto: !s.detMin,
@@ -431,7 +449,7 @@ export class Component extends DCLogic {
       detTitulo: 'Detalhes · ' + (infoNivel.carregando ? 'carregando ' + NOME_NIVEL[nivel][2] + '…' : brutas.length.toLocaleString('pt-BR') + ' ' + NOME_NIVEL[nivel][brutas.length === 1 ? 1 : 2]),
       detSub: chips.length ? 'Seleção: ' + chips.map(function (c) { return c.label; }).join(' · ') : 'Nenhuma seleção (carteira completa)',
       niveisDet: niveis.map(function (n) { return { label: NOME_NIVEL[n][0], cls: n === nivel ? 'seg on' : 'seg', pick: function () { if (n === nivel) return; var nd = Object.assign({}, s.nivelDet); nd[s.aba] = n; self.setState({ nivelDet: nd, ordCol: 0, ordAsc: n === 'processos' || n === 'etapas', colPainel: false }); } }; }),
-      avisoNivel: infoNivel.erro ? infoNivel.erro : (infoNivel.carregando ? 'Buscando no Qlik…' : (infoNivel.total > brutas.length && nivel !== 'processos' && nivel !== 'alertas' && nivel !== 'etapas' ? 'Mostrando ' + brutas.length.toLocaleString('pt-BR') + ' de ' + infoNivel.total.toLocaleString('pt-BR') + ' · use os filtros para ver o restante' : '')),
+      avisoNivel: difNivel(K, nivel, brutas.length, infoNivel) || (infoNivel.erro ? infoNivel.erro : (infoNivel.carregando ? 'Buscando no Qlik…' : (infoNivel.total > brutas.length && nivel !== 'processos' && nivel !== 'alertas' && nivel !== 'etapas' ? 'Mostrando ' + brutas.length.toLocaleString('pt-BR') + ' de ' + infoNivel.total.toLocaleString('pt-BR') + ' · use os filtros para ver o restante' : ''))),
       detCols: vis.map(function (i) { var c = det.cols[i]; return { i: i, label: c[0], al: c[1], seta: oc === i ? (s.ordAsc ? ' ▲' : ' ▼') : '',
         pick: function () { if (self._semClique) return; self.setState({ ordCol: i, ordAsc: oc === i ? !s.ordAsc : true }); },
         // arrastar o título muda a posição da coluna; sem redesenhar durante o arrasto
@@ -525,7 +543,7 @@ export class Component extends DCLogic {
         { l: 'Extinção sem mérito', v: K.alertasExtincao, s: 'sem resolução do mérito' }
       ],
       atualizado: K.atualizado || '—',
-      totalAlertas: FA.length,
+      totalAlertas: qtdNivel(K, 'alertas', FA.length),
       procsAlertas: FA.map(function (a) { return a.p; }).filter(function (p, i, arr) { return arr.indexOf(p) === i; }).length,
       alertasTipo: this.barras(FA, function (a) { return a.tipo; }, 'tipo').map(function (b) {
         var c = corAlerta(b.label), doTipo = FA.filter(function (a) { return a.tipo === b.label; });
@@ -533,7 +551,7 @@ export class Component extends DCLogic {
         var ult = doTipo.map(function (a) { return a.iso; }).sort().pop();
         var marcado = (sel.tipo || []).indexOf(b.label) >= 0;
         b.cor = c[0]; b.claro = c[1]; b.escuro = c[2];
-        b.pct = (b.n / FA.length * 100).toFixed(1) + '%'; b.pctTxt = Math.round(b.n / FA.length * 100) + '%';
+        b.pct = (b.n / (qtdNivel(K, 'alertas', FA.length) || 1) * 100).toFixed(1) + '%'; b.pctTxt = Math.round(b.n / (qtdNivel(K, 'alertas', FA.length) || 1) * 100) + '%';
         b.detalhe = np + (np === 1 ? ' processo' : ' processos') + ' · último em ' + br(ult);
         b.borda = marcado ? '#00AD83' : '#E3E3E6'; b.fundo = marcado ? '#E6F7F2' : '#fff';
         b.icone = iconeAlerta(b.label);
